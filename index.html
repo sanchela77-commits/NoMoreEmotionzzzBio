@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fallen Angel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=UnifrakturMaguntia&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Кровавые подтеки */
+        .blood-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .drip {
+            position: absolute;
+            top: -150px;
+            width: 6px;
+            height: 180px;
+            background: linear-gradient(to bottom, transparent, #660000 40%, #ff0000 90%, rgba(255, 0, 0, 0.3));
+            border-radius: 0 0 12px 12px;
+            animation: drip-animation infinite linear;
+            opacity: 0.8;
+            filter: blur(1px);
+        }
+
+        @keyframes drip-animation {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(120vh); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 50px;
+            border: 1px solid #4a0000;
+            box-shadow: 0 0 40px #4a0000;
+            border-radius: 10px;
+        }
+
+        /* Общие настройки для готических текстов с лучом */
+        .gothic-text {
+            font-family: 'UnifrakturMaguntia', cursive;
+            display: inline-block;
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3.5s linear infinite;
+        }
+
+        /* Элементы с сине-белым лучом (Никнейм и Возраст) */
+        .shine-blue {
+            background-image: linear-gradient(to right, #ff0000 0%, #ff0000 40%, #00f 50%, #fff 52%, #00f 54%, #ff0000 64%, #ff0000 100%);
+            filter: drop-shadow(0 0 5px rgba(0, 0, 255, 0.4));
+        }
+
+        .nickname {
+            font-size: 3rem;
+        }
+
+        /* Настройки для текста возраста */
+        .age-text {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Юзернейм с черным лучом */
+        .tg-link {
+            font-size: 2.2rem;
+            text-decoration: none;
+            background-image: linear-gradient(to right, #ff0000 0%, #ff0000 40%, #000 48%, #000 52%, #ff0000 60%, #ff0000 100%);
+            cursor: pointer;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .bio-label {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .info {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: #ccc;
+        }
+
+        /* Цитата: наклонный красивый шрифт */
+        .quote {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #ff0000;
+            display: block;
+            margin-top: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blood-container" id="blood"></div>
+
+    <div class="content">
+        <span class="bio-label">bio</span>
+        <a href="https://t.me/NoMoreEmotionzzz" target="_blank" class="tg-link gothic-text">@NoMoreEmotionzzz</a>
+        
+        <div class="info">
+            <span class="age-text gothic-text shine-blue">age: 16</span> <br>
+            Name: <br>
+            <span class="nickname gothic-text shine-blue">Fallen Angel🌪</span> <br>
+            <span class="quote">Что еще? — Нихуя не делаю, просто живу.</span>
+        </div>
+    </div>
+
+    <script>
+        const bloodContainer = document.getElementById('blood');
+        for (let i = 0; i < 20; i++) {
+            let drip = document.createElement('div');
+            drip.className = 'drip';
+            drip.style.left = Math.random() * 100 + 'vw';
+            drip.style.animationDelay = Math.random() * 5 + 's';
+            drip.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            drip.style.width = (Math.random() * 4 + 4) + 'px';
+            bloodContainer.appendChild(drip);
+        }
+    </script>
+
+</body>
+</html>
+
